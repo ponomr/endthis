@@ -1,7 +1,13 @@
 # endthis
 
-A skill that closes out an AI agent session properly. When you say "wrap up",
-the agent:
+English | [Русский](README.ru.md)
+
+When an agent session ends, its results tend to stay in the chat: why a
+decision was made, what was tried and failed, what is left to do. The next
+session starts from scratch and repeats the same investigation.
+
+endthis is a skill that closes out an AI agent session properly. When you say
+"wrap up", the agent:
 
 1. **Settles open work**: checks `git status`, unpushed commits, the pull
    request and its checks, and running background jobs; commits and pushes
