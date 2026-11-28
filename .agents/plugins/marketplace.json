@@ -1,0 +1,12 @@
+{
+  "name": "endthis",
+  "interface": { "displayName": "endthis" },
+  "plugins": [
+    {
+      "name": "endthis",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

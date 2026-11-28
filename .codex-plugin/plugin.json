@@ -1,0 +1,18 @@
+{
+  "name": "endthis",
+  "version": "0.1.0",
+  "description": "Close out an agent session: settle open work, save durable results where the project keeps them, then end or archive the session.",
+  "author": { "name": "ponomr" },
+  "repository": "https://github.com/ponomr/endthis",
+  "license": "MIT",
+  "keywords": ["session", "handoff", "knowledge-management", "workflow"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "endthis",
+    "shortDescription": "Close out a session and keep what matters",
+    "developerName": "ponomr",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "defaultPrompt": ["Wrap up this session"]
+  }
+}
