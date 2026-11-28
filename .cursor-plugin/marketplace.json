@@ -1,0 +1,8 @@
+{
+  "name": "endthis",
+  "owner": { "name": "ponomr" },
+  "metadata": { "description": "Marketplace for the endthis plugin", "version": "0.1.0" },
+  "plugins": [
+    { "name": "endthis", "source": ".", "description": "Close out an agent session: settle open work, save durable results where the project keeps them, then end or archive the session." }
+  ]
+}
