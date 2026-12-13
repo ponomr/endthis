@@ -22,10 +22,9 @@ def load(rel):
 plugins = [load(rel) for rel in PLUGINS]
 names = {p.get("name") for p in plugins}
 versions = {p.get("version") for p in plugins}
-if len(names) != 1:
-    errors.append(f"plugin names differ: {sorted(map(str, names))}")
-if len(versions) != 1:
-    errors.append(f"plugin versions differ: {sorted(map(str, versions))}")
+for field, values in (("names", names), ("versions", versions)):
+    if len(values) != 1:
+        errors.append(f"plugin {field} differ: {sorted(map(str, values))}")
 name = next(iter(names))
 
 for rel in MARKETPLACES:
