@@ -38,13 +38,14 @@ if not skills:
     errors.append("skills/: no SKILL.md found")
 for skill in skills:
     relative = skill.relative_to(ROOT)
-    match = re.match(r"---\n(.*?)\n---\n", skill.read_text(), re.S)
+    text = skill.read_text()
+    match = re.match(r"---\n(.*?)\n---\n", text, re.S)
     front = dict(re.findall(r"^(\w[\w-]*):\s*(.*)$", match.group(1), re.M)) if match else {}
     if front.get("name") != skill.parent.name:
         errors.append(f"{relative}: frontmatter name must equal folder name {skill.parent.name!r}")
     if not front.get("description"):
         errors.append(f"{relative}: description is missing")
-    for link in re.findall(r"\]\(([^)#:]+)\)", skill.read_text()):
+    for link in re.findall(r"\]\(([^)#:]+)\)", text):
         if not (skill.parent / link).exists():
             errors.append(f"{relative}: broken link {link}")
 
