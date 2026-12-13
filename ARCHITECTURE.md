@@ -58,3 +58,11 @@ remains the largest file. The tests invoke the checker in one direction only.
 | Resolve the skill diagnostic path once | 6 | Pass | 131 | 0 |
 | Validate metadata and links from one read | 6 | Pass | 131 | 0 |
 | Keep manifest order without an unused path index | 6 | Pass | 131 | 0 |
+| Use the same mismatch formatting for names and versions | 6 | Pass | 131 | 0 |
+
+## Review against 9c80c61
+
+The checker keeps its invocation, status codes, message order and link rules.
+No package metadata, installation paths or skill instructions changed. The diff
+adds no runtime dependency or wrapper. CI runs both the original package check
+and the isolated failure cases.
