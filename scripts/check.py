@@ -37,15 +37,16 @@ skills = sorted((ROOT / "skills").glob("*/SKILL.md"))
 if not skills:
     errors.append("skills/: no SKILL.md found")
 for skill in skills:
+    relative = skill.relative_to(ROOT)
     match = re.match(r"---\n(.*?)\n---\n", skill.read_text(), re.S)
     front = dict(re.findall(r"^(\w[\w-]*):\s*(.*)$", match.group(1), re.M)) if match else {}
     if front.get("name") != skill.parent.name:
-        errors.append(f"{skill.relative_to(ROOT)}: frontmatter name must equal folder name {skill.parent.name!r}")
+        errors.append(f"{relative}: frontmatter name must equal folder name {skill.parent.name!r}")
     if not front.get("description"):
-        errors.append(f"{skill.relative_to(ROOT)}: description is missing")
+        errors.append(f"{relative}: description is missing")
     for link in re.findall(r"\]\(([^)#:]+)\)", skill.read_text()):
         if not (skill.parent / link).exists():
-            errors.append(f"{skill.relative_to(ROOT)}: broken link {link}")
+            errors.append(f"{relative}: broken link {link}")
 
 print("\n".join(errors) or f"ok: {name} {next(iter(versions))}, {len(skills)} skill(s)")
 sys.exit(1 if errors else 0)
