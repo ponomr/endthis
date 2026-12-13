@@ -56,3 +56,4 @@ remains the largest file. The tests invoke the checker in one direction only.
 | 9c80c61 | 0 | Pass | 131 | 0 |
 | Exercise checker failures in CI | 6 | Pass | 131 | 0 |
 | Resolve the skill diagnostic path once | 6 | Pass | 131 | 0 |
+| Validate metadata and links from one read | 6 | Pass | 131 | 0 |
