@@ -18,8 +18,10 @@ endthis is a skill that closes out an AI agent session properly. When you say
 3. **Saves each item in its one home**: repo docs, the issue tracker, a
    handoff note, your knowledge base. It updates existing pages rather than
    adding duplicates, and writes nothing when nothing qualifies.
-4. **Reports and closes**: sends a short report, then archives the session
-   where the harness supports it (BB) or tells you it is safe to close.
+4. **Verifies, reports and closes**: checks that work will survive closure,
+   sends a short report and archives the session where supported. If it
+   cannot verify the safety of closing, it reports the blocker and keeps
+   the session open.
 
 It works in Claude Code, Codex and Cursor, and adapts to each project's own
 rules (see [Customize](#customize)).

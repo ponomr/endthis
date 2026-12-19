@@ -47,13 +47,16 @@ Take stock before saving anything:
   branch's pull request and its checks (`gh pr view --json
   state,statusCheckRollup` when GitHub CLI is available).
 
+For hosts that archive threads or remove workspaces, check the closure scope
+in [references/harnesses.md](references/harnesses.md) during this step.
+
 Then:
 
 - Uncommitted work of this session is committed to a task branch (create
   one when you are on the default branch) and pushed when a remote exists.
-  Worktrees, containers and cloud sandboxes are often deleted with the
-  session, so only pushed work is safe. Where the house rules keep agents
-  from committing, list the files for the user instead.
+  Worktrees, containers and cloud sandboxes may be deleted with the session,
+  so work there needs a recoverable copy outside that workspace. Where the
+  house rules keep agents from committing, list the files for the user instead.
 - Commit only files this session changed; the user's own uncommitted edits
   stay as they are and are named in the report.
 - Merging happens when the user's phrase asked for it ("merge it") and the
@@ -115,7 +118,21 @@ When no item passed the durable bar, write nothing and say why.
 Done when every kept item sits in its home and is linked from the page a
 future agent will read first (handoff, README or card).
 
-## 4. Report, then close
+## 4. Verify, report and close
+
+After saving, commit and push any additional session changes under the
+project's rules. Verify that the results are recoverable before closing a
+session that can remove its workspace. Recheck the affected workspaces for
+ongoing merges or rebases and staged, unstaged or untracked work. Include
+known local-only artifacts and work belonging to other people or sessions.
+Verify pushed commits against freshly fetched remote refs. For a squash
+merge with a deleted branch, verify that the merged result contains the
+needed changes. If using another approved destination, verify the copy there.
+
+Apply the host-specific checks in [references/harnesses.md](references/harnesses.md).
+Distinguish verified results, known problems and incomplete checks. If work
+could be lost and you cannot verify its recovery, report the blocker and
+leave the session open, even when asked to close as-is.
 
 Send the report first, short:
 
@@ -125,7 +142,5 @@ Send the report first, short:
 
 Then close the session as the last action of the turn. Archiving or closing
 can stop the agent within seconds, so nothing important comes after it.
-Harness-specific commands and cases are in
-[references/harnesses.md](references/harnesses.md): read it to find how this
-harness closes a session. A harness without a self-close command ends with the
+A harness without a self-close command ends with the
 report and one line telling the user the session is safe to close.
